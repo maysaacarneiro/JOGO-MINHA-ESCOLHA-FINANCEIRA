@@ -1,0 +1,561 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #dff4ff;
+    min-height: 100vh;
+    color: #294b35;
+}
+
+.tela-jogo {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.cabecalho h1 {
+    color: #287447;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.informacoes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.informacoes span {
+    background: white;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    color: #287447;
+}
+
+/* CENÁRIO */
+
+.cenario {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+    border-radius: 25px;
+    background: linear-gradient(#78d2ff 0%, #c9efff 65%, #8bd66f 65%);
+}
+
+.ceu {
+    position: absolute;
+    inset: 0 0 35% 0;
+}
+
+.sol {
+    position: absolute;
+    right: 9%;
+    top: 20px;
+    font-size: 55px;
+}
+
+.nuvem {
+    position: absolute;
+    font-size: 65px;
+}
+
+.nuvem1 {
+    left: 15%;
+    top: 30px;
+}
+
+.nuvem2 {
+    right: 30%;
+    top: 80px;
+}
+
+.paisagem {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 48%,
+        #91d879 48%,
+        #5eae4f 100%
+    );
+}
+
+.arvore {
+    position: absolute;
+    font-size: 65px;
+    bottom: 90px;
+}
+
+.arvore1 {
+    left: 3%;
+}
+
+.arvore2 {
+    right: 5%;
+    bottom: 105px;
+}
+
+.arvore3 {
+    right: 24%;
+    bottom: 85px;
+    font-size: 45px;
+}
+
+/* CAMINHO */
+
+.area-caminho {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 85px;
+    height: 130px;
+}
+
+.caminho {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.caminho::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 38px;
+    height: 55px;
+    background: #d9b77f;
+    border: 5px solid #b48b56;
+    border-radius: 40px;
+    box-shadow: 0 6px 0 #8e6b43;
+}
+
+.casas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.casa {
+    width: 48px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff2ca;
+    border: 4px solid #a77d4d;
+    border-radius: 14px;
+    color: #79552e;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #a77d4d;
+}
+
+.casa.atual {
+    background: #ffdb70;
+    border-color: #e49b23;
+    transform: translateY(-7px);
+}
+
+.casa.concluida {
+    background: #a9e9a5;
+    border-color: #4d9c50;
+}
+
+.bandeira {
+    position: absolute;
+    right: -10px;
+    top: -35px;
+    font-size: 38px;
+    z-index: 4;
+}
+
+.flores {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+}
+
+/* PERSONAGEM */
+
+.personagem {
+    position: absolute;
+    width: 58px;
+    height: 105px;
+    left: 0;
+    top: -5px;
+    z-index: 5;
+    transition: left 0.8s ease, top 0.3s ease;
+    filter: drop-shadow(2px 4px 2px #0003);
+}
+
+.mochila {
+    position: absolute;
+    width: 19px;
+    height: 29px;
+    top: 49px;
+    left: 1px;
+    background: #e5a23a;
+    border: 2px solid #a96d24;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.cabelo {
+    position: absolute;
+    width: 39px;
+    height: 22px;
+    top: 0;
+    left: 10px;
+    background: #55321f;
+    border-radius: 18px 18px 8px 8px;
+    z-index: 4;
+}
+
+.cabelo::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 12px;
+    left: 9px;
+    top: -3px;
+    background: #55321f;
+    border-radius: 50%;
+}
+
+.cabeca {
+    position: absolute;
+    width: 39px;
+    height: 43px;
+    left: 10px;
+    top: 10px;
+    background: #f5c18f;
+    border: 2px solid #bd8157;
+    border-radius: 45% 45% 48% 48%;
+    z-index: 3;
+}
+
+.olho {
+    position: absolute;
+    top: 16px;
+    width: 5px;
+    height: 7px;
+    background: #30251e;
+    border-radius: 50%;
+}
+
+.olho1 {
+    left: 9px;
+}
+
+.olho2 {
+    right: 9px;
+}
+
+.sorriso {
+    position: absolute;
+    width: 12px;
+    height: 7px;
+    left: 12px;
+    bottom: 6px;
+    border-bottom: 2px solid #a94f45;
+    border-radius: 50%;
+}
+
+.pescoco {
+    position: absolute;
+    width: 12px;
+    height: 9px;
+    left: 23px;
+    top: 49px;
+    background: #f5c18f;
+    z-index: 2;
+}
+
+.corpo {
+    position: absolute;
+    width: 38px;
+    height: 35px;
+    top: 54px;
+    left: 11px;
+    background: linear-gradient(135deg, #55a9f4, #176bc0);
+    border: 2px solid #205c9a;
+    border-radius: 10px 10px 7px 7px;
+    z-index: 2;
+}
+
+.braco {
+    position: absolute;
+    width: 9px;
+    height: 27px;
+    top: 57px;
+    background: #f5c18f;
+    border: 1px solid #bd8157;
+    border-radius: 10px;
+    z-index: 2;
+}
+
+.braco1 {
+    left: 5px;
+    transform: rotate(15deg);
+}
+
+.braco2 {
+    right: 4px;
+    transform: rotate(-15deg);
+}
+
+.perna {
+    position: absolute;
+    top: 86px;
+    width: 11px;
+    height: 13px;
+    background: #294b91;
+    border-radius: 3px;
+    z-index: 2;
+}
+
+.perna1 {
+    left: 17px;
+}
+
+.perna2 {
+    left: 32px;
+}
+
+.sapato {
+    position: absolute;
+    top: 96px;
+    width: 18px;
+    height: 9px;
+    background: white;
+    border: 2px solid #333b4b;
+    border-radius: 7px;
+    z-index: 3;
+}
+
+.sapato1 {
+    left: 11px;
+}
+
+.sapato2 {
+    left: 29px;
+}
+
+.personagem.pulando {
+    top: -20px;
+}
+
+/* MENSAGEM */
+
+.mensagem {
+    text-align: center;
+    margin: 15px auto;
+    padding: 13px;
+    background: white;
+    border-radius: 15px;
+    color: #397548;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+/* TELA INTEIRA DAS PERGUNTAS */
+
+.area-pergunta {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+    padding: 25px;
+    background: linear-gradient(135deg, #8ed6ff, #d7f3c4);
+    justify-content: center;
+    align-items: center;
+}
+
+.area-pergunta.aberta {
+    display: flex;
+}
+
+.cartao-pergunta {
+    width: min(850px, 100%);
+    padding: 35px;
+    background: #fffdf2;
+    border: 5px solid #f4d58c;
+    border-radius: 30px;
+    box-shadow: 0 12px 30px #315c3c35;
+    text-align: center;
+}
+
+.identificacao {
+    display: inline-block;
+    background: #ffedb5;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 900;
+    color: #9a702a;
+    margin-bottom: 20px;
+}
+
+.cartao-pergunta h2 {
+    font-size: 30px;
+    color: #39804a;
+    margin-bottom: 20px;
+}
+
+.cartao-pergunta p {
+    font-size: clamp(22px, 4vw, 31px);
+    font-weight: 900;
+    color: #344b38;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+.alternativas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.alternativas button {
+    min-height: 85px;
+    padding: 15px;
+    background: #e3f5df;
+    border: 3px solid #8bc58a;
+    border-radius: 18px;
+    color: #285c36;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.alternativas button:hover:not(:disabled) {
+    background: #c7edc1;
+    transform: translateY(-3px);
+}
+
+.alternativas button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.feedback {
+    margin-top: 20px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+/* FINAL */
+
+.tela-final h2 {
+    font-size: 32px;
+    color: #39804a;
+    margin-bottom: 20px;
+}
+
+.tela-final p {
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.tela-final button {
+    margin-top: 20px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 15px;
+    background: #54a85c;
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .tela-jogo {
+        padding: 10px;
+    }
+
+    .cabecalho {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .cabecalho h1 {
+        font-size: 20px;
+    }
+
+    .cenario {
+        height: 330px;
+    }
+
+    .area-caminho {
+        left: 2%;
+        right: 2%;
+        bottom: 75px;
+    }
+
+    .casa {
+        width: 34px;
+        height: 43px;
+        font-size: 16px;
+    }
+
+    .personagem {
+        transform: scale(0.8);
+        transform-origin: top left;
+    }
+
+    .arvore {
+        font-size: 45px;
+    }
+
+    .cartao-pergunta {
+        padding: 23px 17px;
+    }
+
+    .cartao-pergunta h2 {
+        font-size: 24px;
+    }
+
+    .alternativas {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .alternativas button {
+        min-height: 62px;
+        font-size: 16px;
+    }
+}
