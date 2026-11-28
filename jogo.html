@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Escolha Financeira</title>
+    <link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+
+<main class="tela-jogo">
+
+    <header class="cabecalho">
+        <h1>🌻 Minha Escolha Financeira</h1>
+        <div class="informacoes">
+            <span id="nomeExibido">Jogador</span>
+            <span id="contadorFase">Casa 1 de 8</span>
+        </div>
+    </header>
+
+    <section class="cenario" id="cenario">
+
+        <div class="ceu">
+            <span class="sol">☀️</span>
+            <span class="nuvem nuvem1">☁️</span>
+            <span class="nuvem nuvem2">☁️</span>
+        </div>
+
+        <div class="paisagem">
+            <span class="arvore arvore1">🌳</span>
+            <span class="arvore arvore2">🌲</span>
+            <span class="arvore arvore3">🌳</span>
+
+            <div class="area-caminho">
+                <div class="caminho" id="tabuleiro">
+
+                    <div class="casas">
+                        <div class="casa" data-fase="1">1</div>
+                        <div class="casa" data-fase="2">2</div>
+                        <div class="casa" data-fase="3">3</div>
+                        <div class="casa" data-fase="4">4</div>
+                        <div class="casa" data-fase="5">5</div>
+                        <div class="casa" data-fase="6">6</div>
+                        <div class="casa" data-fase="7">7</div>
+                        <div class="casa" data-fase="8">8</div>
+                    </div>
+
+                    <div class="personagem" id="personagem">
+                        <div class="mochila"></div>
+                        <div class="cabelo"></div>
+                        <div class="cabeca">
+                            <span class="olho olho1"></span>
+                            <span class="olho olho2"></span>
+                            <span class="sorriso"></span>
+                        </div>
+                        <div class="pescoco"></div>
+                        <div class="corpo"></div>
+                        <div class="braco braco1"></div>
+                        <div class="braco braco2"></div>
+                        <div class="perna perna1"></div>
+                        <div class="perna perna2"></div>
+                        <div class="sapato sapato1"></div>
+                        <div class="sapato sapato2"></div>
+                    </div>
+
+                    <div class="bandeira">🏁</div>
+                </div>
+            </div>
+
+            <div class="flores">🌼 🌷 🌻 🌸 🌼 🌷 🌻</div>
+        </div>
+    </section>
+
+    <div class="mensagem" id="mensagem">
+        Prepare-se para sua aventura financeira!
+    </div>
+
+    <!-- TELA INTEIRA DAS PERGUNTAS -->
+    <section class="area-pergunta" id="areaPergunta">
+
+        <div class="cartao-pergunta">
+
+            <div class="identificacao">💰 DESAFIO FINANCEIRO</div>
+
+            <h2 id="numeroPergunta">Casa 1 de 8</h2>
+
+            <p id="perguntaTexto"></p>
+
+            <div class="alternativas" id="alternativas"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="jogo.js"></script>
+</body>
+</html>
