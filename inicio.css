@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    background: #70c96e;
+}
+
+.tela-inicial {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        linear-gradient(180deg, #83d9ed 0%, #b7edb1 55%, #58b95c 100%);
+}
+
+/* CENÁRIO DECORATIVO */
+
+.tela-inicial::before {
+    content: "☁️        ☁️";
+    position: absolute;
+    top: 8%;
+    left: 5%;
+    font-size: 35px;
+    opacity: 0.8;
+}
+
+.tela-inicial::after {
+    content: "🌳                 🌳";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    font-size: 65px;
+    white-space: pre;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* PAINEL PRINCIPAL */
+
+.conteudo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 28px;
+    text-align: center;
+    background: linear-gradient(180deg, #fffef0, #f4ffdf);
+    border: 5px solid #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 9px 0 #378b45,
+                0 15px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* COFRINHO */
+
+.cofrinho {
+    font-size: 75px;
+    margin-bottom: 5px;
+    animation: flutuar 2s ease-in-out infinite;
+}
+
+/* TÍTULO */
+
+h1 {
+    color: #176c32;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 2px 3px 0 #b8e58c;
+    margin-bottom: 12px;
+}
+
+h1 span {
+    display: block;
+    color: #f3a900;
+    text-shadow: 2px 3px 0 #a66b0b;
+}
+
+.subtitulo {
+    color: #416b42;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* CAMPO DO NOME */
+
+.campo-nome {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #315f35;
+    font-weight: 900;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 3px solid #a8d58d;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #315f35;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #38a957;
+    box-shadow: 0 0 0 3px #38a95730;
+}
+
+input::placeholder {
+    color: #999999;
+}
+
+/* BOTÃO COMEÇAR */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: 3px solid #ffffff;
+    border-radius: 16px;
+    background: linear-gradient(#62d65d, #2d9e42);
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #207536;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #207536;
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #207536;
+}
+
+/* MOEDAS */
+
+.moeda {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe76a, #e9a900);
+    border: 5px solid #c98b00;
+    color: #946000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #a87500;
+    z-index: 1;
+}
+
+.moeda-1 {
+    left: 7%;
+    bottom: 13%;
+    transform: rotate(-15deg);
+}
+
+.moeda-2 {
+    right: 7%;
+    top: 13%;
+    transform: rotate(15deg);
+}
+
+/* MOEDAS DECORATIVAS */
+
+.moedas-decoracao {
+    position: absolute;
+    bottom: 5%;
+    right: 10%;
+    font-size: 28px;
+    z-index: 1;
+}
+
+/* RODAPÉ */
+
+.rodape {
+    color: #58804c;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 22px;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 500px) {
+    .conteudo {
+        padding: 28px 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .cofrinho {
+        font-size: 65px;
+    }
+
+    .moeda {
+        width: 48px;
+        height: 48px;
+        font-size: 14px;
+    }
+
+    .moeda-1 {
+        left: 2%;
+    }
+
+    .moeda-2 {
+        right: 2%;
+    }
+}
